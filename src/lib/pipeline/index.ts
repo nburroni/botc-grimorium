@@ -1,5 +1,6 @@
 import {
   Intent,
+  KillIntent,
   IntentHandler,
   PipelineResult,
   StateChanges,
@@ -83,7 +84,7 @@ function mergeRemoveRecords(
 
 function collectActiveHandlers(
   state: GameState,
-  intentType: string,
+  intent: Intent,
 ): Array<{ handler: IntentHandler; player: PlayerState }> {
   const result: Array<{ handler: IntentHandler; player: PlayerState }> = []
 
@@ -101,11 +102,16 @@ function collectActiveHandlers(
         const types = Array.isArray(handler.intentType)
           ? handler.intentType
           : [handler.intentType]
-        if (types.includes(intentType as Intent['type'])) {
+        if (types.includes(intent.type as Intent['type'])) {
           result.push({ handler, player })
         }
       }
     }
+  }
+
+  // Force kills bypass protection-tier handlers (priority 6-10)
+  if (intent.type === 'kill' && (intent as KillIntent).force) {
+    return result.filter((h) => h.handler.priority < 6 || h.handler.priority > 10)
   }
 
   return result
@@ -147,7 +153,7 @@ function runPipeline(
           accumulated = mergeStateChanges(accumulated, result.stateChanges)
         }
         // Re-collect handlers for the new intent type and restart pipeline
-        const newHandlers = collectActiveHandlers(state, result.newIntent.type)
+        const newHandlers = collectActiveHandlers(state, result.newIntent)
         newHandlers.sort((a, b) => a.handler.priority - b.handler.priority)
         return runPipeline(
           result.newIntent,
@@ -203,7 +209,7 @@ function runPipeline(
                 }
                 const newHandlers = collectActiveHandlers(
                   state,
-                  afterUI.newIntent.type,
+                  afterUI.newIntent,
                 )
                 newHandlers.sort(
                   (a, b) => a.handler.priority - b.handler.priority,
@@ -254,7 +260,7 @@ export function resolveIntent(
   state: GameState,
   game: Game,
 ): PipelineResult {
-  const handlers = collectActiveHandlers(state, intent.type)
+  const handlers = collectActiveHandlers(state, intent)
   handlers.sort((a, b) => a.handler.priority - b.handler.priority)
   return runPipeline(intent, handlers, state, game, emptyStateChanges(), 0)
 }

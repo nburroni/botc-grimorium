@@ -13,6 +13,7 @@ export type KillIntent = {
   sourceId: string
   targetId: string
   cause: string
+  force?: boolean  // bypass protection handlers (priority 6-10)
 }
 
 export type NominateIntent = {
