@@ -381,6 +381,7 @@ function applyPlayerChanges(
           data: e.data,
           sourcePlayerId: e.sourcePlayerId,
           expiresAt: e.expiresAt,
+          expiresAtRound: e.expiresAtRound,
         }))
         effects = [...effects, ...newEffects]
       }

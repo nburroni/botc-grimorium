@@ -16,6 +16,7 @@ export type EffectInstance = {
   data?: Record<string, unknown>
   sourcePlayerId?: string
   expiresAt?: 'end_of_night' | 'end_of_day' | 'never'
+  expiresAtRound?: number  // expire when state.round >= this value
 }
 
 // ============================================================================

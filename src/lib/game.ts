@@ -105,7 +105,13 @@ function expireEffects(
     ...state,
     players: state.players.map((player) => ({
       ...player,
-      effects: player.effects.filter((e) => e.expiresAt !== expirationType),
+      effects: player.effects.filter((e) => {
+        // Existing phase-based expiry
+        if (e.expiresAt === expirationType) return false
+        // New round-based expiry
+        if (e.expiresAtRound != null && state.round >= e.expiresAtRound) return false
+        return true
+      }),
     })),
   }
 }
@@ -146,6 +152,7 @@ export function addHistoryEntry(
             data: e.data,
             sourcePlayerId: e.sourcePlayerId,
             expiresAt: e.expiresAt,
+            expiresAtRound: e.expiresAtRound,
           }))
           effects = [...effects, ...newEffects]
         }
@@ -344,8 +351,11 @@ export function startNight(game: Game): Game {
   const state = getCurrentState(game)
   const newRound = state.phase === 'setup' ? 1 : state.round + 1
 
-  // Expire effects that should end at end of day (e.g., Poisoner's poison)
-  const stateAfterExpiration = expireEffects(state, 'end_of_day')
+  // Expire effects that should end at end of day (e.g., Poisoner's poison).
+  // Use the new round value so round-based expiry is evaluated against the
+  // round that is actually starting.
+  const stateWithNewRound = { ...state, round: newRound }
+  const stateAfterExpiration = expireEffects(stateWithNewRound, 'end_of_day')
 
   return addHistoryEntry(
     game,
