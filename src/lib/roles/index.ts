@@ -24,7 +24,7 @@ import Butler from './definition/trouble-brewing/butler'
 import Baron from './definition/trouble-brewing/baron'
 import Spy from './definition/trouble-brewing/spy'
 
-export const ROLES: Record<RoleId, RoleDefinition> = {
+export const ROLES: Record<RoleId, RoleDefinition> = ({
   imp: Imp,
   villager: Villager,
   washerwoman: Washerwoman,
@@ -48,7 +48,7 @@ export const ROLES: Record<RoleId, RoleDefinition> = {
   butler: Butler,
   baron: Baron,
   spy: Spy,
-}
+}) as Record<RoleId, RoleDefinition>
 
 // Re-export scripts module for backward compatibility
 export { SCRIPTS, type ScriptId } from '../scripts'

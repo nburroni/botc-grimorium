@@ -139,6 +139,18 @@ export type RoleId =
   | 'butler'
   | 'baron'
   | 'spy'
+  // BMR Townsfolk
+  | 'grandmother' | 'sailor' | 'chambermaid' | 'exorcist' | 'innkeeper'
+  | 'gambler' | 'gossip' | 'courtier' | 'professor' | 'minstrel'
+  | 'tea-lady' | 'pacifist' | 'fool'
+  // BMR Outsiders
+  | 'tinker' | 'moonchild' | 'goon' | 'lunatic'
+  // BMR Minions
+  | 'godfather' | 'devils-advocate' | 'assassin' | 'mastermind'
+  // BMR Demons
+  | 'zombuul' | 'pukka' | 'shabaloth' | 'po'
+  // BMR Placeholder
+  | 'heretic'
 
 export type RoleDefinition = {
   id: RoleId

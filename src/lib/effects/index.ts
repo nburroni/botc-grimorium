@@ -17,7 +17,7 @@ import Drunk from './definition/drunk'
 import ButlerMaster from './definition/butler-master'
 import ImpStarpassPending from './definition/imp-starpass-pending'
 
-export const EFFECTS: Record<EffectId, EffectDefinition> = {
+export const EFFECTS: Record<EffectId, EffectDefinition> = ({
   dead: Dead,
   used_dead_vote: UsedDeadVote,
   safe: Safe,
@@ -33,7 +33,7 @@ export const EFFECTS: Record<EffectId, EffectDefinition> = {
   drunk: Drunk,
   butler_master: ButlerMaster,
   imp_starpass_pending: ImpStarpassPending,
-}
+}) as Record<EffectId, EffectDefinition>
 
 export function getEffect(effectId: string): EffectDefinition | undefined {
   return EFFECTS[effectId as EffectId]

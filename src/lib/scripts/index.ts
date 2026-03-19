@@ -33,13 +33,25 @@ const ALL_ROLE_IDS: RoleId[] = [
   'butler',
   'baron',
   'spy',
+  // BMR Townsfolk
+  'grandmother', 'sailor', 'chambermaid', 'exorcist', 'innkeeper',
+  'gambler', 'gossip', 'courtier', 'professor', 'minstrel',
+  'tea-lady', 'pacifist', 'fool',
+  // BMR Outsiders
+  'tinker', 'moonchild', 'goon', 'lunatic',
+  // BMR Minions
+  'godfather', 'devils-advocate', 'assassin', 'mastermind',
+  // BMR Demons
+  'zombuul', 'pukka', 'shabaloth', 'po',
+  // BMR Placeholder
+  'heretic',
 ]
 
 // ============================================================================
 // SCRIPT DEFINITIONS
 // ============================================================================
 
-export const SCRIPTS: Record<ScriptId, ScriptDefinition> = {
+export const SCRIPTS: Record<ScriptId, ScriptDefinition> = ({
   'trouble-brewing': {
     id: 'trouble-brewing',
     icon: 'scrollText',
@@ -70,13 +82,27 @@ export const SCRIPTS: Record<ScriptId, ScriptDefinition> = {
     ],
     enforceDistribution: true,
   },
+  'bad-moon-rising': {
+    id: 'bad-moon-rising',
+    icon: 'moonStar',
+    roles: [
+      'grandmother', 'sailor', 'chambermaid', 'exorcist', 'innkeeper',
+      'gambler', 'gossip', 'courtier', 'professor', 'minstrel',
+      'tea-lady', 'pacifist', 'fool',
+      'tinker', 'moonchild', 'goon', 'lunatic',
+      'godfather', 'devils-advocate', 'assassin', 'mastermind',
+      'zombuul', 'pukka', 'shabaloth', 'po',
+      'heretic',
+    ],
+    enforceDistribution: true,
+  },
   custom: {
     id: 'custom',
     icon: 'settings',
     roles: ALL_ROLE_IDS,
     enforceDistribution: false,
   },
-}
+}) as Record<ScriptId, ScriptDefinition>
 
 // ============================================================================
 // SCRIPT HELPERS

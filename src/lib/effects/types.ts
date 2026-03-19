@@ -26,6 +26,18 @@ export type EffectId =
   | 'drunk'
   | 'butler_master'
   | 'imp_starpass_pending'
+  // BMR Effects
+  | 'grandmother_bond' | 'sailor_protection' | 'exorcised'
+  | 'tea_lady_protection' | 'pacifist_mercy' | 'fool_protection'
+  | 'devils_advocate_protection' | 'tinker_vulnerability'
+  | 'gossip_ability' | 'gossip_kill_pending'
+  | 'moonchild_revenge' | 'moonchild_revenge_pending'
+  | 'minstrel_aura' | 'goon_vulnerability' | 'goon_turned'
+  | 'mastermind_control' | 'mastermind_active'
+  | 'zombuul_undeath' | 'zombuul_appeared_dead'
+  | 'pukka_poison' | 'shabaloth_victim' | 'po_charged'
+  | 'godfather_presence'
+  | 'lunatic' | 'courtier_used' | 'professor_used' | 'assassin_used'
 
 /**
  * Semantic type of an effect for badge styling.
