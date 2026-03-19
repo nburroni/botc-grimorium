@@ -48,6 +48,8 @@ export type NightActionResult = {
   changeRoles?: Record<string, string>
   // Intent to resolve through the pipeline (for action roles like Imp)
   intent?: Intent
+  // Multiple intents to resolve sequentially (for multi-kill roles like Shabaloth, Po)
+  intents?: Intent[]
 }
 
 // ============================================================================

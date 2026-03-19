@@ -53,6 +53,7 @@ import { HistoryView } from './HistoryView'
 import { GrimoireModal, type GrimoireIntent } from '../items/GrimoireModal'
 import { Icon, LanguagePicker } from '../atoms'
 import { NightActionResult, SetupActionResult } from '../../lib/roles/types'
+import type { Intent } from '../../lib/pipeline/types'
 import type { FC } from 'react'
 import { SetupActionsScreen } from './SetupActionsScreen'
 import { DawnScreen } from './DawnScreen'
@@ -230,30 +231,49 @@ export function GameScreen({ initialGame, onMainMenu }: Props) {
     const newGame = applyNightAction(game, result)
     updateGame(newGame)
 
-    if (result.intent) {
-      // Resolve the intent through the pipeline
-      const pipelineResult = resolveIntent(
-        result.intent,
-        getCurrentState(newGame),
-        newGame,
-      )
-      processPipelineResult(pipelineResult, newGame, (updatedGame) => {
-        // After pipeline resolution, check win conditions and return to dashboard
-        const winner = checkWinCondition(
-          getCurrentState(updatedGame),
-          updatedGame,
-        )
-        if (winner) {
-          const finalGame = endGame(updatedGame, winner)
-          updateGame(finalGame)
-          setScreen({ type: 'game_over' })
-        } else {
-          // Process auto-skips and return to night dashboard
-          const readyGame = processAutoSkips(updatedGame)
-          updateGame(readyGame)
-          setScreen({ type: 'night_dashboard' })
+    // Collect intents: prefer intents[] over single intent
+    const intents: Intent[] = result.intents
+      ? result.intents
+      : result.intent
+        ? [result.intent]
+        : []
+
+    if (intents.length > 0) {
+      // Process intents sequentially
+      const processIntentChain = (
+        remainingIntents: Intent[],
+        currentGame: Game,
+      ) => {
+        if (remainingIntents.length === 0) {
+          // All intents processed — check win conditions
+          const winner = checkWinCondition(
+            getCurrentState(currentGame),
+            currentGame,
+          )
+          if (winner) {
+            const finalGame = endGame(currentGame, winner)
+            updateGame(finalGame)
+            setScreen({ type: 'game_over' })
+          } else {
+            const readyGame = processAutoSkips(currentGame)
+            updateGame(readyGame)
+            setScreen({ type: 'night_dashboard' })
+          }
+          return
         }
-      })
+
+        const [nextIntent, ...rest] = remainingIntents
+        const pipelineResult = resolveIntent(
+          nextIntent,
+          getCurrentState(currentGame),
+          currentGame,
+        )
+        processPipelineResult(pipelineResult, currentGame, (updatedGame) => {
+          processIntentChain(rest, updatedGame)
+        })
+      }
+
+      processIntentChain(intents, newGame)
     } else {
       // No intent — check win conditions and return to dashboard
       const winner = checkWinCondition(getCurrentState(newGame), newGame)
