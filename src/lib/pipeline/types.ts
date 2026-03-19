@@ -201,6 +201,7 @@ export type WinConditionTrigger =
 export type WinConditionCheck = {
   trigger: WinConditionTrigger
   check: (state: GameState, game: Game) => 'townsfolk' | 'demon' | null
+  suppressesCoreWin?: boolean  // when true, suppresses "all demons dead → good wins"
 }
 
 // ============================================================================

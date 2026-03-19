@@ -17,6 +17,7 @@ import {
   checkDynamicWinConditions,
 } from './pipeline'
 import { NominateIntent, ExecuteIntent } from './pipeline/types'
+import { isMalfunctioning, getEffect } from './effects'
 import { trackEvent } from './analytics'
 
 // ============================================================================
@@ -813,6 +814,35 @@ export function executeAtEndOfDay(game: Game): Game {
 // ============================================================================
 
 /**
+ * Check if any alive, non-malfunctioning player has an effect or role with
+ * a win condition that has `suppressesCoreWin: true`.
+ * When true, the "all demons dead → good wins" check is suppressed.
+ */
+function checkForCoreWinSuppression(state: GameState, _game: Game): boolean {
+  for (const player of getAlivePlayers(state)) {
+    if (isMalfunctioning(player)) continue
+
+    for (const effectInstance of player.effects) {
+      const effectDef = getEffect(effectInstance.type)
+      if (!effectDef?.winConditions) continue
+
+      for (const wc of effectDef.winConditions) {
+        if (wc.suppressesCoreWin) return true
+      }
+    }
+
+    // Also check role-based win conditions
+    const role = getRole(player.roleId)
+    if (role?.winConditions) {
+      for (const wc of role.winConditions) {
+        if (wc.suppressesCoreWin) return true
+      }
+    }
+  }
+  return false
+}
+
+/**
  * Core win condition check: demons dead or 2 alive.
  * Plus dynamic win conditions from effects and roles.
  */
@@ -828,6 +858,13 @@ export function checkWinCondition(
 
   // Good wins if all demons are dead
   if (aliveDemons.length === 0) {
+    // Check if any effect suppresses the core "good wins" condition
+    if (game) {
+      const hasSuppression = checkForCoreWinSuppression(state, game)
+      if (hasSuppression) {
+        return null  // Suppressed — don't declare good wins yet
+      }
+    }
     return 'townsfolk'
   }
 
