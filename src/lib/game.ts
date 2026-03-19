@@ -1041,6 +1041,50 @@ export function processAutoSkips(game: Game): Game {
 }
 
 // ============================================================================
+// HISTORY QUERY UTILITIES
+// ============================================================================
+
+/** Was any player executed during the current day phase? */
+export function wasAnyoneExecutedToday(game: Game): boolean {
+  for (let i = game.history.length - 1; i >= 0; i--) {
+    const entry = game.history[i]
+    if (entry.type === 'day_started') break
+    if (entry.type === 'execution') return true
+  }
+  return false
+}
+
+/** Did any player die during the current day? */
+export function didAnyoneDieToday(game: Game): boolean {
+  for (let i = game.history.length - 1; i >= 0; i--) {
+    const entry = game.history[i]
+    if (entry.type === 'day_started') break
+    if (entry.type === 'execution' || entry.data?.cause === 'day_kill') return true
+  }
+  return false
+}
+
+/** Was a specific player executed at any point in the game? */
+export function wasPlayerExecuted(game: Game, playerId: string): boolean {
+  return game.history.some(
+    (entry) => entry.type === 'execution' && entry.data?.playerId === playerId,
+  )
+}
+
+/** Get the player who was executed today, if any */
+export function getExecutedPlayerToday(game: Game): PlayerState | null {
+  const state = getCurrentState(game)
+  for (let i = game.history.length - 1; i >= 0; i--) {
+    const entry = game.history[i]
+    if (entry.type === 'day_started') break
+    if (entry.type === 'execution' && entry.data?.playerId) {
+      return state.players.find((p) => p.id === entry.data?.playerId) ?? null
+    }
+  }
+  return null
+}
+
+// ============================================================================
 // MANUAL EFFECT MANAGEMENT
 // ============================================================================
 
