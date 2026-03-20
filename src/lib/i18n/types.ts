@@ -200,6 +200,9 @@ export type Translations = {
     stepViewGrimoire: string
     stepShowEvilTeam: string
     noEvilTeammates: string
+    stepGuessRole: string
+    stepNarratorDecision: string
+    stepChooseDrunk: string
 
     // Malfunction Config
     stepConfigureMalfunction: string

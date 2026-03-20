@@ -196,6 +196,9 @@ const es: Translations = {
     stepViewGrimoire: 'Ver Grimorio',
     stepShowEvilTeam: 'Tu Equipo Malvado',
     noEvilTeammates: 'No hay compañeros malvados en juego',
+    stepGuessRole: 'Adivinar Rol',
+    stepNarratorDecision: 'Decisión del Narrador',
+    stepChooseDrunk: 'Elegir Borracho',
 
     // Malfunction Config
     stepConfigureMalfunction: 'Configurar Mal Funcionamiento',

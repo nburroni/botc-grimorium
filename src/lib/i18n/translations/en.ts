@@ -194,6 +194,9 @@ const en: Translations = {
     stepViewGrimoire: 'View Grimoire',
     stepShowEvilTeam: 'Your Evil Team',
     noEvilTeammates: 'No evil teammates in play',
+    stepGuessRole: 'Guess Role',
+    stepNarratorDecision: 'Narrator Decision',
+    stepChooseDrunk: 'Choose Drunk',
 
     // Malfunction Config
     stepConfigureMalfunction: 'Configure Malfunction',

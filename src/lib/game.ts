@@ -316,6 +316,18 @@ export function getNextStep(game: Game): GameStep {
             roleId: role.id,
           }
         }
+        // Check if any effect prevents night wake (e.g., exorcised, dead)
+        const hasPreventWakeEffect = player.effects.some((e) => {
+          const effectDef = getEffect(e.type)
+          return effectDef?.preventsNightWake === true
+        })
+        if (hasPreventWakeEffect) {
+          return {
+            type: 'night_action_skip',
+            playerId: player.id,
+            roleId: role.id,
+          }
+        }
         return {
           type: 'night_action',
           playerId: player.id,
@@ -1046,12 +1058,19 @@ export function getNightRolesStatus(game: Game): NightRoleStatus[] {
       // Not yet processed — only include if shouldWake passes
       const shouldWake = !role.shouldWake || role.shouldWake(game, player)
       if (shouldWake) {
-        result.push({
-          roleId: role.id,
-          playerId: player.id,
-          playerName: player.name,
-          status: 'pending',
+        // Check if any effect prevents night wake (e.g., exorcised, dead)
+        const hasPreventWakeEffect = player.effects.some((e) => {
+          const effectDef = getEffect(e.type)
+          return effectDef?.preventsNightWake === true
         })
+        if (!hasPreventWakeEffect) {
+          result.push({
+            roleId: role.id,
+            playerId: player.id,
+            playerName: player.name,
+            status: 'pending',
+          })
+        }
       }
     }
   }
