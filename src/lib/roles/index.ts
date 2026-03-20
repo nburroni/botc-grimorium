@@ -33,6 +33,11 @@ import Sailor from './definition/bad-moon-rising/sailor'
 import Exorcist from './definition/bad-moon-rising/exorcist'
 import Innkeeper from './definition/bad-moon-rising/innkeeper'
 import Gambler from './definition/bad-moon-rising/gambler'
+import Grandmother from './definition/bad-moon-rising/grandmother'
+import Chambermaid from './definition/bad-moon-rising/chambermaid'
+import Courtier from './definition/bad-moon-rising/courtier'
+import Professor from './definition/bad-moon-rising/professor'
+import Assassin from './definition/bad-moon-rising/assassin'
 
 export const ROLES: Record<RoleId, RoleDefinition> = ({
   imp: Imp,
@@ -68,6 +73,11 @@ export const ROLES: Record<RoleId, RoleDefinition> = ({
   exorcist: Exorcist,
   innkeeper: Innkeeper,
   gambler: Gambler,
+  grandmother: Grandmother,
+  chambermaid: Chambermaid,
+  courtier: Courtier,
+  professor: Professor,
+  assassin: Assassin,
 }) as Record<RoleId, RoleDefinition>
 
 // Re-export scripts module for backward compatibility

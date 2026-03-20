@@ -24,6 +24,10 @@ import DevilsAdvocateProtection from './definition/devils-advocate-protection'
 import TinkerVulnerability from './definition/tinker-vulnerability'
 import SailorProtection from './definition/sailor-protection'
 import Exorcised from './definition/exorcised'
+import GrandmotherBond from './definition/grandmother-bond'
+import CourtierUsed from './definition/courtier-used'
+import ProfessorUsed from './definition/professor-used'
+import AssassinUsed from './definition/assassin-used'
 
 export const EFFECTS: Record<EffectId, EffectDefinition> = ({
   dead: Dead,
@@ -49,6 +53,10 @@ export const EFFECTS: Record<EffectId, EffectDefinition> = ({
   tinker_vulnerability: TinkerVulnerability,
   sailor_protection: SailorProtection,
   exorcised: Exorcised,
+  grandmother_bond: GrandmotherBond,
+  courtier_used: CourtierUsed,
+  professor_used: ProfessorUsed,
+  assassin_used: AssassinUsed,
 }) as Record<EffectId, EffectDefinition>
 
 export function getEffect(effectId: string): EffectDefinition | undefined {
