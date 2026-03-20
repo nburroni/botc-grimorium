@@ -23,6 +23,7 @@ import PacifistMercy from './definition/pacifist-mercy'
 import DevilsAdvocateProtection from './definition/devils-advocate-protection'
 import TinkerVulnerability from './definition/tinker-vulnerability'
 import SailorProtection from './definition/sailor-protection'
+import Exorcised from './definition/exorcised'
 
 export const EFFECTS: Record<EffectId, EffectDefinition> = ({
   dead: Dead,
@@ -47,6 +48,7 @@ export const EFFECTS: Record<EffectId, EffectDefinition> = ({
   devils_advocate_protection: DevilsAdvocateProtection,
   tinker_vulnerability: TinkerVulnerability,
   sailor_protection: SailorProtection,
+  exorcised: Exorcised,
 }) as Record<EffectId, EffectDefinition>
 
 export function getEffect(effectId: string): EffectDefinition | undefined {
