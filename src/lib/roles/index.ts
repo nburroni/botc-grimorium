@@ -23,6 +23,12 @@ import Drunk from './definition/trouble-brewing/drunk'
 import Butler from './definition/trouble-brewing/butler'
 import Baron from './definition/trouble-brewing/baron'
 import Spy from './definition/trouble-brewing/spy'
+// BMR Roles
+import Fool from './definition/bad-moon-rising/fool'
+import TeaLady from './definition/bad-moon-rising/tea-lady'
+import Pacifist from './definition/bad-moon-rising/pacifist'
+import DevilsAdvocate from './definition/bad-moon-rising/devils-advocate'
+import Tinker from './definition/bad-moon-rising/tinker'
 
 export const ROLES: Record<RoleId, RoleDefinition> = ({
   imp: Imp,
@@ -48,6 +54,12 @@ export const ROLES: Record<RoleId, RoleDefinition> = ({
   butler: Butler,
   baron: Baron,
   spy: Spy,
+  // BMR Roles
+  fool: Fool,
+  'tea-lady': TeaLady,
+  pacifist: Pacifist,
+  'devils-advocate': DevilsAdvocate,
+  tinker: Tinker,
 }) as Record<RoleId, RoleDefinition>
 
 // Re-export scripts module for backward compatibility
