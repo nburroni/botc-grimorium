@@ -16,6 +16,12 @@ import Poisoned from './definition/poisoned'
 import Drunk from './definition/drunk'
 import ButlerMaster from './definition/butler-master'
 import ImpStarpassPending from './definition/imp-starpass-pending'
+// BMR Effects
+import FoolProtection from './definition/fool-protection'
+import TeaLadyProtection, { _setGetEffect } from './definition/tea-lady-protection'
+import PacifistMercy from './definition/pacifist-mercy'
+import DevilsAdvocateProtection from './definition/devils-advocate-protection'
+import TinkerVulnerability from './definition/tinker-vulnerability'
 
 export const EFFECTS: Record<EffectId, EffectDefinition> = ({
   dead: Dead,
@@ -33,11 +39,22 @@ export const EFFECTS: Record<EffectId, EffectDefinition> = ({
   drunk: Drunk,
   butler_master: ButlerMaster,
   imp_starpass_pending: ImpStarpassPending,
+  // BMR Effects
+  fool_protection: FoolProtection,
+  tea_lady_protection: TeaLadyProtection,
+  pacifist_mercy: PacifistMercy,
+  devils_advocate_protection: DevilsAdvocateProtection,
+  tinker_vulnerability: TinkerVulnerability,
 }) as Record<EffectId, EffectDefinition>
 
 export function getEffect(effectId: string): EffectDefinition | undefined {
   return EFFECTS[effectId as EffectId]
 }
+
+// Inject getEffect into tea-lady-protection to break the circular dependency.
+// This runs synchronously after the EFFECTS record and getEffect are fully defined,
+// so _getEffect is always available when appliesTo() is called at runtime.
+_setGetEffect(getEffect)
 
 export function getAllEffects(): EffectDefinition[] {
   return Object.values(EFFECTS)
