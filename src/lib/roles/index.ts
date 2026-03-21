@@ -45,6 +45,7 @@ import Minstrel from './definition/bad-moon-rising/minstrel'
 import Mastermind from './definition/bad-moon-rising/mastermind'
 import Godfather from './definition/bad-moon-rising/godfather'
 import Lunatic from './definition/bad-moon-rising/lunatic'
+import Heretic from './definition/bad-moon-rising/heretic'
 // BMR Demons
 import Zombuul from './definition/bad-moon-rising/zombuul'
 import Pukka from './definition/bad-moon-rising/pukka'
@@ -97,6 +98,7 @@ export const ROLES: Record<RoleId, RoleDefinition> = ({
   mastermind: Mastermind,
   godfather: Godfather,
   lunatic: Lunatic,
+  heretic: Heretic,
   // BMR Demons
   zombuul: Zombuul,
   pukka: Pukka,
