@@ -99,6 +99,7 @@ export type NightStepDefinition = {
 export type SetupActionProps = {
   player: PlayerState
   state: GameState
+  game: Game
   onComplete: (result: SetupActionResult) => void
 }
 
@@ -149,8 +150,6 @@ export type RoleId =
   | 'godfather' | 'devils-advocate' | 'assassin' | 'mastermind'
   // BMR Demons
   | 'zombuul' | 'pukka' | 'shabaloth' | 'po'
-  // BMR Placeholder
-  | 'heretic'
 
 export type RoleDefinition = {
   id: RoleId

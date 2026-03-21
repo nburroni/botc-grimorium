@@ -18,15 +18,36 @@ type PlayerItem = {
 const MIN_PLAYERS = 5
 const MAX_PLAYERS = 20
 
+const PREFILL_NAMES = [
+  'Alice', 'Bob', 'Carol', 'Dave', 'Eve',
+  'Frank', 'Grace', 'Heidi', 'Ivan', 'Judy',
+  'Karl', 'Liam', 'Mia', 'Noah', 'Olivia',
+  'Paul', 'Quinn', 'Rosa', 'Sam', 'Tina',
+]
+
 let _nextId = 0
 function makePlayerItem(name: string): PlayerItem {
   return { id: `p-${_nextId++}`, name }
+}
+
+function getPrefillCount(): number {
+  const param = new URLSearchParams(window.location.search).get('players')
+  if (!param) return 0
+  const n = parseInt(param, 10)
+  if (isNaN(n) || n < MIN_PLAYERS) return 0
+  return Math.min(n, MAX_PLAYERS)
 }
 
 export function PlayerEntry({ onNext, onBack }: Props) {
   const { t } = useI18n()
   const [players, setPlayers] = useState<PlayerItem[]>(() => {
     _nextId = 0
+    const prefill = getPrefillCount()
+    if (prefill > 0) {
+      return Array.from({ length: prefill }, (_, i) =>
+        makePlayerItem(PREFILL_NAMES[i] ?? `Player ${i + 1}`)
+      )
+    }
     const lastPlayers = getLastGamePlayers()
     if (lastPlayers.length >= MIN_PLAYERS)
       return lastPlayers.map((n) => makePlayerItem(n))

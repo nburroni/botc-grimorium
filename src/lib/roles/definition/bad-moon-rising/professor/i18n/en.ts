@@ -2,7 +2,7 @@ const en = {
   name: 'Professor',
   description:
     'Once per game, at night*, choose a dead player: if they are a Townsfolk, they are resurrected.',
-  quote: 'In this brilliant post-mortem report, you can clearly see that...',
+  quote: "The process is simple. Attach the hydraulic confabulator to the modified chi matrix amplifier, add 20 CCs of pseudodorafine, keep his Z levels above 20%, and your husband will be fine. Now, all we need is a lightning strike.",
 
   lines: [
     { type: 'NIGHT', text: 'Once per game at night, choose a dead player. If they are a Townsfolk, they are resurrected.' },

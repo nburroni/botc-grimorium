@@ -1,5 +1,5 @@
 import { useState, useMemo } from 'react'
-import { RoleDefinition } from '../../../types'
+import { RoleDefinition, SetupActionProps, RoleRevealProps } from '../../../types'
 import { isAlive } from '../../../../types'
 import {
   useI18n,
@@ -9,9 +9,9 @@ import {
   getRoleDescription,
   getRoleTranslations,
 } from '../../../../i18n'
-import { getAllRoles } from '../../../index'
+import { getAllRoles, getRole } from '../../../index'
 import { isGoodTeam } from '../../../../teams'
-import { DefaultRoleReveal } from '../../../../../components/items/DefaultRoleReveal'
+import { getScript, ScriptId } from '../../../../scripts'
 import {
   NightActionLayout,
   NarratorSetupLayout,
@@ -23,11 +23,14 @@ import { PlayerPickerList, RolePickerGrid } from '../../../../../components/inpu
 import {
   StepSection,
   MysticDivider,
+  RoleCard,
 } from '../../../../../components/items'
+import { TeamBackground, CardLink } from '../../../../../components/items/TeamBackground'
 import { Button, Icon } from '../../../../../components/atoms'
 import {
   HandbackButton,
 } from '../../../../../components/layouts'
+import { useHandback } from '../../../../../components/context/PlayerFacingContext'
 
 import en from './i18n/en'
 import es from './i18n/es'
@@ -45,22 +48,152 @@ type Phase =
   // Kill phase (subsequent nights)
   | 'choose_victim'
 
+// ============================================================================
+// Setup Action: Choose which Demon token the Lunatic sees
+// ============================================================================
+
+function LunaticSetupAction({ player, state, game, onComplete }: SetupActionProps) {
+  const { t, language } = useI18n()
+  const roleT = getRoleTranslations('lunatic', language)
+  const [selectedDemon, setSelectedDemon] = useState<string | null>(null)
+
+  const demonRoles = useMemo(() => {
+    const script = getScript(game.scriptId as ScriptId)
+    if (!script) return getAllRoles().filter((r) => r.team === 'demon')
+    return script.roles
+      .map((id) => getRole(id))
+      .filter((r): r is NonNullable<typeof r> => r != null && r.team === 'demon')
+  }, [game.scriptId])
+
+  const handleSelect = (roleId: string) => {
+    setSelectedDemon((prev) => (prev === roleId ? null : roleId))
+  }
+
+  const handleConfirm = () => {
+    if (!selectedDemon) return
+
+    onComplete({
+      removeEffects: { [player.id]: ['lunatic'] },
+      addEffects: {
+        [player.id]: [
+          {
+            type: 'lunatic',
+            data: { actualRole: 'lunatic', shownDemonId: selectedDemon },
+            expiresAt: 'never',
+          },
+        ],
+      },
+    })
+  }
+
+  return (
+    <div className='min-h-app bg-gradient-to-b from-grimoire-purple via-grimoire-dark to-grimoire-darker flex flex-col'>
+      {/* Header */}
+      <div className='sticky top-0 z-10 bg-grimoire-dark/95 backdrop-blur-sm border-b border-mystic-gold/20 px-4 py-3'>
+        <div className='flex items-center gap-3 max-w-lg mx-auto'>
+          <div className='w-10 h-10 rounded-full bg-amber-900/30 border border-amber-700/50 flex items-center justify-center'>
+            <Icon name='brain' size='md' className='text-amber-400' />
+          </div>
+          <div>
+            <h1 className='font-tarot text-lg text-parchment-100 tracking-wider uppercase'>
+              {roleT.lunaticSetupTitle}
+            </h1>
+            <p className='text-xs text-parchment-500'>{player.name}</p>
+          </div>
+        </div>
+      </div>
+
+      {/* Content */}
+      <div className='flex-1 px-4 py-4 max-w-lg mx-auto w-full overflow-y-auto'>
+        <div className='rounded-xl border border-amber-700/30 bg-amber-900/10 p-4 mb-4'>
+          <p className='text-sm text-parchment-300'>
+            {roleT.lunaticSetupDescription}
+          </p>
+        </div>
+
+        <h3 className='text-sm font-medium text-parchment-400 uppercase tracking-wider mb-3'>
+          {roleT.chooseDemonToken}
+        </h3>
+
+        <div className='mb-6'>
+          <RolePickerGrid
+            roles={demonRoles}
+            state={state}
+            selected={selectedDemon ? [selectedDemon] : []}
+            onSelect={handleSelect}
+            selectionCount={1}
+            colorMode='team'
+          />
+        </div>
+      </div>
+
+      {/* Footer */}
+      <div className='sticky bottom-0 bg-grimoire-dark/95 backdrop-blur-sm border-t border-mystic-gold/20 px-4 py-3'>
+        <div className='max-w-lg mx-auto'>
+          <Button
+            onClick={handleConfirm}
+            disabled={!selectedDemon}
+            fullWidth
+            size='lg'
+            variant='gold'
+          >
+            <Icon name='check' size='md' className='mr-2' />
+            {t.common.confirm}
+          </Button>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+// ============================================================================
+// Role Reveal: Shows the chosen Demon's token instead of the Lunatic
+// ============================================================================
+
+function LunaticRoleReveal({ player, onContinue }: RoleRevealProps) {
+  const { t } = useI18n()
+  const { requestHandback } = useHandback()
+
+  // Find the shownDemonId from the lunatic effect
+  const lunaticEffect = player.effects.find((e) => e.type === 'lunatic')
+  const shownDemonId = (lunaticEffect?.data?.shownDemonId as string) ?? 'imp'
+
+  return (
+    <TeamBackground teamId='demon'>
+      <p className='text-center text-sm uppercase tracking-widest font-semibold mb-5 text-red-300/80'>
+        {t.common.youAreThe}
+      </p>
+
+      <RoleCard roleId={shownDemonId} />
+
+      <CardLink onClick={() => requestHandback(onContinue)} isEvil>
+        {t.common.iUnderstandMyRole}
+      </CardLink>
+    </TeamBackground>
+  )
+}
+
 /**
  * The Lunatic — Outsider role (BMR).
  *
- * The Lunatic thinks they are the Demon. The narrator shows them false
- * demon information (fake minions, fake bluffs) on the first night.
- * On subsequent nights, the Lunatic chooses a target to "kill", but
- * no kill intent is emitted — their choice has no mechanical effect.
+ * The Lunatic thinks they are the Demon. During setup, the narrator
+ * chooses which Demon token the Lunatic will see during role revelation.
+ * The narrator shows them false demon information (fake minions, fake
+ * bluffs) on the first night. On subsequent nights, the Lunatic chooses
+ * a target to "kill", but no kill intent is emitted — their choice has
+ * no mechanical effect.
+ *
+ * Setup:
+ * - Narrator picks which Demon token the Lunatic sees (e.g., Imp, Zombuul)
  *
  * First night flow:
  * 1. Narrator selects which players to show as "fake minions" (narrator step)
- * 2. Show fake minions to Lunatic (player-facing, looks like Imp's show)
- * 3. Narrator selects 3 bluff roles (narrator step, same as Imp)
- * 4. Show bluffs to Lunatic (player-facing, same as Imp)
+ * 2. Show fake minions to Lunatic (player-facing, looks like Demon's show)
+ * 3. Narrator selects 3 bluff roles (narrator step, same as Demon)
+ * 4. Show bluffs to Lunatic (player-facing, same as Demon)
  *
  * Subsequent nights:
- * - Lunatic picks a target (same UI as Imp), but onComplete does NOT
+ * - Lunatic picks a target (same UI as Demon), but onComplete does NOT
  *   emit an intent — only a history entry logging their choice.
  */
 const definition: RoleDefinition = {
@@ -112,7 +245,9 @@ const definition: RoleDefinition = {
     },
   ],
 
-  RoleReveal: DefaultRoleReveal,
+  SetupAction: LunaticSetupAction,
+
+  RoleReveal: LunaticRoleReveal,
 
   NightAction: ({ state, player, onComplete }) => {
     const { t, language } = useI18n()

@@ -1,8 +1,8 @@
 const en = {
   name: 'Grandmother',
   description:
-    'You start knowing a good player. If the Demon kills them, you die too.',
-  quote: 'Come now, sit on my knee and tell me all about your day.',
+    'You start knowing a good player & their character. If the Demon kills them, you die too.',
+  quote: 'Take a jacket if you go outside, dearie. And your thermos. And your scarf. I have a weak heart, you know. Whatever would I do if you caught cold...or worse?',
 
   lines: [
     { type: 'INFO', text: 'You start knowing a good player — your grandchild.' },

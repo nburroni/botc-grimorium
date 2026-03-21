@@ -1,8 +1,8 @@
 const en = {
   name: 'Fool',
   description:
-    'The first time you die, you do not.',
-  quote: 'Death? How amusing!',
+    "The 1st time you die, you don't.",
+  quote: "...and the King said 'What?! I've never even owned a pair of rubber pantaloons, let alone a custard cannon!' Ho-ho! Jolly day!",
   lines: [
     { type: 'PASSIVE', text: 'The first time you would die, you survive.' },
     { type: 'CAVEAT', text: 'This protection is consumed on use — you can still die after.' },

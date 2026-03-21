@@ -10,6 +10,12 @@ const es = {
     { type: 'WIN', text: 'Ejecuta al Demonio para ganar.' },
   ],
 
+  // Setup action: choose demon token
+  lunaticSetupTitle: 'Configuración del Lunático',
+  lunaticSetupDescription:
+    'Elige qué ficha de Demonio verá el Lunático durante la revelación de roles. El Lunático cree que es este Demonio.',
+  chooseDemonToken: 'Elegir ficha de Demonio a mostrar',
+
   // First night: fake minions (narrator setup)
   selectFakeMinionsTitle: 'Seleccionar Secuaces Falsos',
   selectFakeMinionsDescription:

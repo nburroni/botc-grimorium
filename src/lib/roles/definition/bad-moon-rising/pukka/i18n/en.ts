@@ -2,7 +2,7 @@ const en = {
   name: 'Pukka',
   description:
     'Each night, choose a player: they are poisoned. The previously poisoned player dies then becomes healthy.',
-  quote: 'Come, sit. Eat. Drink. Be merry.',
+  quote: 'You truly have been kind welcoming me into your beautiful home. I am so sorry I accidentally scratched you. A little thing. No matter. But please, take this golden toothpick as a humble token of my regret.',
   lines: [
     { type: 'NIGHT', text: 'Each night, choose a player to poison.' },
     { type: 'KILL', text: 'The previously poisoned player dies when you choose a new target.' },

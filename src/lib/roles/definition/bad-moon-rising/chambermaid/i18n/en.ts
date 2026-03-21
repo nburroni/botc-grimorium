@@ -2,7 +2,7 @@ const en = {
   name: 'Chambermaid',
   description:
     'Each night, choose 2 alive players (not yourself): you learn how many woke tonight due to their ability.',
-  quote: 'I have worked here for many a year, and I shan\'t be stopping soon.',
+  quote: "I aint seen nothin' untoward, Milady. Begging your pardon, but if I did see somethin', it certainly weren't the master o' the house sneaking into the professor's laboratory 'round eleven o'clock and mixing up fancy potions, just like you said, Miss.",
 
   lines: [
     { type: 'NIGHT', text: 'Each night, choose 2 players. Learn how many of them woke tonight due to their ability.' },

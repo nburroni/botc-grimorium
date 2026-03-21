@@ -1,8 +1,8 @@
 const en = {
   name: 'Moonchild',
   description:
-    'When you learn that you died, publicly choose 1 alive player. If they are good, they die too.',
-  quote: 'The moon is my mother. I am her revenge.',
+    'When you learn that you died, publicly choose 1 alive player. Tonight, if it was a good player, they die.',
+  quote: 'Scorpio looks sideways at the lovers, and you have a choice to make. With silver cross my palm, and your fate shall be revealed. With steel cross my throat, and by the stars you shall regret it.',
 
   lines: [
     { type: 'ON_DEATH', text: 'When you die, publicly choose 1 alive player. If they are good, they die too.' },

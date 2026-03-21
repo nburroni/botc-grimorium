@@ -2,7 +2,7 @@ const en = {
   name: 'Assassin',
   description:
     'Once per game, at night*, choose a player: they die, even if for some reason they could not.',
-  quote: 'A poison most foul, and a blade most sharp.',
+  quote: '...',
 
   lines: [
     { type: 'NIGHT', text: 'Once per game at night, choose a player. They die, bypassing all protection.' },

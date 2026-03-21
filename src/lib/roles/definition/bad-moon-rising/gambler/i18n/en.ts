@@ -1,8 +1,8 @@
 const en = {
   name: 'Gambler',
   description:
-    'Each night*, choose a player & guess their role: if you guess wrong, you die.',
-  quote: "Let's see what lady luck has in store for me tonight...",
+    'Each night*, choose a player & guess their character: if you guess wrong, you die.',
+  quote: 'Heads, I win. Tails, you lose.',
   lines: [
     { type: 'NIGHT', text: 'Each night, choose a player and guess their role.' },
     { type: 'CAVEAT', text: 'If you guess wrong, you die.' },

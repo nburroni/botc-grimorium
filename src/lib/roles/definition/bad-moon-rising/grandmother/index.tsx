@@ -4,6 +4,7 @@ import {
   useI18n,
   registerRoleTranslations,
   getRoleTranslations,
+  getRoleName,
 } from '../../../../i18n'
 import { RoleCard } from '../../../../../components/items/RoleCard'
 import { TeamBackground, CardLink } from '../../../../../components/items/TeamBackground'
@@ -54,6 +55,7 @@ function GrandmotherSetupAction({
             data: {
               grandchildId: selectedPlayer,
               grandchildName: grandchild.name,
+              grandchildRoleId: grandchild.roleId,
             },
             expiresAt: 'never',
           },
@@ -136,6 +138,11 @@ function GrandmotherRoleReveal({ player, onContinue }: RoleRevealProps) {
     (e) => e.type === 'grandmother_bond',
   )
   const grandchildName = bondEffect?.data?.grandchildName as string | undefined
+  const grandchildRoleId = bondEffect?.data?.grandchildRoleId as string | undefined
+  const grandchildRoleName = grandchildRoleId
+    ? getRoleName(grandchildRoleId, language)
+    : undefined
+  const grandchildRole = grandchildRoleId ? getRole(grandchildRoleId) : undefined
 
   return (
     <TeamBackground teamId='townsfolk'>
@@ -150,9 +157,19 @@ function GrandmotherRoleReveal({ player, onContinue }: RoleRevealProps) {
           <p className='text-sm text-parchment-400 uppercase tracking-wider mb-1'>
             {roleT.yourGrandchildIs}
           </p>
-          <p className='text-lg font-semibold text-parchment-100'>
-            {grandchildName}
-          </p>
+          <div className='flex items-center justify-center gap-2 mt-1'>
+            {grandchildRole && (
+              <Icon name={grandchildRole.icon} size='md' className='text-indigo-300' />
+            )}
+            <p className='text-lg font-semibold text-parchment-100'>
+              {grandchildName}
+            </p>
+          </div>
+          {grandchildRoleName && (
+            <p className='text-sm text-indigo-300 mt-1'>
+              {grandchildRoleName}
+            </p>
+          )}
         </div>
       )}
 

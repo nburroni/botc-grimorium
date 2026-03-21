@@ -1,8 +1,8 @@
 const en = {
   name: 'Sailor',
   description:
-    'Each night, choose an alive player: either you or they are drunk until dusk. You cannot die.',
-  quote: 'A swig for me and a swig for you... this is the good stuff.',
+    "Each night, choose an alive player: either you or they are drunk until dusk. You can't die.",
+  quote: "I'll drink any one of yer under the table! You! The chatterbox! Reckon you can take me? No? Howza 'bout you, Grandma? You ever tried Old McKillys Extra Spiced Rum before? Guaranteed to put hairs on yer chest! Step aboard, aye!",
   lines: [
     { type: 'NIGHT', text: 'Each night, choose a player. One of you becomes drunk until dusk.' },
     { type: 'PROTECT', text: 'You cannot die.' },

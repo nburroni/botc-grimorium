@@ -590,6 +590,7 @@ export function GameScreen({ initialGame, onMainMenu }: Props) {
           <setupRole.SetupAction
             player={setupPlayer}
             state={state}
+            game={game}
             onComplete={handleSetupActionComplete}
           />
         )

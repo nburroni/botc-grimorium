@@ -1,8 +1,8 @@
 const en = {
   name: 'Shabaloth',
   description:
-    'Each night*, choose 2 players: they die. A dead player you chose might be regurgitated.',
-  quote: 'It devours without hunger, consumes without need.',
+    'Each night*, choose 2 players: they die. A dead player you chose last night might be regurgitated.',
+  quote: "Blarg f'taag nm mataan! No sho gumtha m'sik na yuuu. Fluuuuuuuuurg h-sikkkh.",
   lines: [
     { type: 'NIGHT', text: 'Each night (except the first), choose 2 players to kill.' },
     { type: 'KILL', text: 'A previously killed player might come back to life (narrator-managed).' },

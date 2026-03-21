@@ -43,8 +43,6 @@ const ALL_ROLE_IDS: RoleId[] = [
   'godfather', 'devils-advocate', 'assassin', 'mastermind',
   // BMR Demons
   'zombuul', 'pukka', 'shabaloth', 'po',
-  // BMR Placeholder
-  'heretic',
 ]
 
 // ============================================================================
@@ -92,7 +90,6 @@ export const SCRIPTS: Record<ScriptId, ScriptDefinition> = ({
       'tinker', 'moonchild', 'goon', 'lunatic',
       'godfather', 'devils-advocate', 'assassin', 'mastermind',
       'zombuul', 'pukka', 'shabaloth', 'po',
-      'heretic',
     ],
     enforceDistribution: true,
   },

@@ -1,8 +1,8 @@
 const en = {
   name: 'Courtier',
   description:
-    'Once per game, at night, choose a player: they are poisoned for 3 days and 3 nights.',
-  quote: 'Wine, cheese, cake... is there anything I can get for you?',
+    'Once per game, at night, choose a character: they are drunk for 3 nights & 3 days.',
+  quote: 'I am more afraid of an army of one hundred sheep led by a lion than an army of one hundred lions led by a sheep.',
 
   lines: [
     { type: 'NIGHT', text: 'Once per game at night, choose a player to poison for 3 days and nights.' },

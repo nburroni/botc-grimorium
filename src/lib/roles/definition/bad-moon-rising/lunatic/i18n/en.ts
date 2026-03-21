@@ -2,13 +2,19 @@ const en = {
   name: 'Lunatic',
   description:
     'You think you are a Demon, but you are not. The Demon knows who you are & who you choose at night.',
-  quote: 'I am certain of it. They are out to get me! I am the one in charge!',
+  quote: 'I am the night... I think.',
   lines: [
     { type: 'NIGHT', text: 'Each night, you "choose" a player to kill, but nothing happens.' },
     { type: 'INFO', text: 'On the first night, the Storyteller shows you fake Minions and bluffs.' },
     { type: 'CAVEAT', text: 'You do not know you are the Lunatic. You believe you are the Demon.' },
     { type: 'WIN', text: 'Execute the Demon to win.' },
   ],
+
+  // Setup action: choose demon token
+  lunaticSetupTitle: 'Lunatic Setup',
+  lunaticSetupDescription:
+    'Choose which Demon token the Lunatic will see during role revelation. The Lunatic believes they are this Demon.',
+  chooseDemonToken: 'Choose Demon token to show',
 
   // First night: fake minions (narrator setup)
   selectFakeMinionsTitle: 'Select Fake Minions',

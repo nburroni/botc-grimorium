@@ -1,8 +1,8 @@
 const en = {
   name: 'Po',
   description:
-    'Each night*, you may choose a player: they die. If you chose no-one last night, choose 3 players tonight: they die.',
-  quote: 'Ashes. Ashes. They all fall down.',
+    "Each night*, you may choose a player: they die. If your last choice was no-one, choose 3 players tonight.",
+  quote: "Would you like a flower? I'm so lonely.",
   lines: [
     { type: 'NIGHT', text: 'Each night (except the first), choose a player to kill — or choose nobody.' },
     { type: 'KILL', text: 'If you chose nobody last night, you may choose up to 3 players to kill tonight.' },

@@ -2,7 +2,7 @@ const en = {
   name: 'Goon',
   description:
     'Each night, the 1st player to choose you with their ability is drunk until dusk. You become their alignment.',
-  quote: 'I am not what I seem. Neither are you.',
+  quote: "Yes boss. I explained fings real good to dat geezer. He don't want me explain it again. Nah boss, I don't need no doctor - it's only a knife wound. Be right come mornin'",
 
   lines: [
     { type: 'NIGHT', text: 'Each night, the 1st player to choose you with their ability is drunk until dusk.' },
