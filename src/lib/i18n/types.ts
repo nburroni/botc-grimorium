@@ -223,6 +223,7 @@ export type Translations = {
     stepGuessRole: string
     stepNarratorDecision: string
     stepChooseDrunk: string
+    stepSelectFakeMinions: string
 
     // Malfunction Config
     stepConfigureMalfunction: string

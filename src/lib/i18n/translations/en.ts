@@ -217,6 +217,7 @@ const en: Translations = {
     stepGuessRole: 'Guess Role',
     stepNarratorDecision: 'Narrator Decision',
     stepChooseDrunk: 'Choose Drunk',
+    stepSelectFakeMinions: 'Select Fake Minions',
 
     // Malfunction Config
     stepConfigureMalfunction: 'Configure Malfunction',

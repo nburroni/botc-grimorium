@@ -34,6 +34,12 @@ import GoonVulnerability from './definition/goon-vulnerability'
 import MinstrelAura from './definition/minstrel-aura'
 import MastermindControl from './definition/mastermind-control'
 import MastermindActive from './definition/mastermind-active'
+import GodfatherPresence from './definition/godfather-presence'
+import Lunatic from './definition/lunatic'
+import ZombuulUndeath from './definition/zombuul-undeath'
+import ZombuulAppearedDead from './definition/zombuul-appeared-dead'
+import PukkaPoison from './definition/pukka-poison'
+import PoCharged from './definition/po-charged'
 
 export const EFFECTS: Record<EffectId, EffectDefinition> = ({
   dead: Dead,
@@ -69,6 +75,12 @@ export const EFFECTS: Record<EffectId, EffectDefinition> = ({
   minstrel_aura: MinstrelAura,
   mastermind_control: MastermindControl,
   mastermind_active: MastermindActive,
+  godfather_presence: GodfatherPresence,
+  lunatic: Lunatic,
+  zombuul_undeath: ZombuulUndeath,
+  zombuul_appeared_dead: ZombuulAppearedDead,
+  pukka_poison: PukkaPoison,
+  po_charged: PoCharged,
 }) as Record<EffectId, EffectDefinition>
 
 export function getEffect(effectId: string): EffectDefinition | undefined {

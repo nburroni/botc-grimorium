@@ -219,6 +219,7 @@ const es: Translations = {
     stepGuessRole: 'Adivinar Rol',
     stepNarratorDecision: 'Decisión del Narrador',
     stepChooseDrunk: 'Elegir Borracho',
+    stepSelectFakeMinions: 'Seleccionar Secuaces Falsos',
 
     // Malfunction Config
     stepConfigureMalfunction: 'Configurar Mal Funcionamiento',

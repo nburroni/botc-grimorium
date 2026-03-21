@@ -43,6 +43,13 @@ import Moonchild from './definition/bad-moon-rising/moonchild'
 import Goon from './definition/bad-moon-rising/goon'
 import Minstrel from './definition/bad-moon-rising/minstrel'
 import Mastermind from './definition/bad-moon-rising/mastermind'
+import Godfather from './definition/bad-moon-rising/godfather'
+import Lunatic from './definition/bad-moon-rising/lunatic'
+// BMR Demons
+import Zombuul from './definition/bad-moon-rising/zombuul'
+import Pukka from './definition/bad-moon-rising/pukka'
+import Shabaloth from './definition/bad-moon-rising/shabaloth'
+import Po from './definition/bad-moon-rising/po'
 
 export const ROLES: Record<RoleId, RoleDefinition> = ({
   imp: Imp,
@@ -88,6 +95,13 @@ export const ROLES: Record<RoleId, RoleDefinition> = ({
   goon: Goon,
   minstrel: Minstrel,
   mastermind: Mastermind,
+  godfather: Godfather,
+  lunatic: Lunatic,
+  // BMR Demons
+  zombuul: Zombuul,
+  pukka: Pukka,
+  shabaloth: Shabaloth,
+  po: Po,
 }) as Record<RoleId, RoleDefinition>
 
 // Re-export scripts module for backward compatibility
