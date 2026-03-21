@@ -14,7 +14,7 @@ const executeHandler: IntentHandler = {
   appliesTo: (intent, effectPlayer) => {
     return intent.type === 'execute' && (intent as ExecuteIntent).playerId === effectPlayer.id
   },
-  handle: (intent, effectPlayer) => {
+  handle: (intent, _effectPlayer) => {
     const execute = intent as ExecuteIntent
     return {
       action: 'prevent',

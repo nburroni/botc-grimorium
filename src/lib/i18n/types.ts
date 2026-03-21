@@ -136,6 +136,26 @@ export type Translations = {
     selectTarget: string
     confirmSlayerShot: string
 
+    // Pacifist
+    pacifistSavePrompt: string
+    pacifistSave: string
+    pacifistAllowExecution: string
+
+    // Tinker
+    tinkerKillAction: string
+    tinkerKillDescription: string
+    tinkerNightKill: string
+    tinkerNightKillDescription: string
+    tinkerKillConfirm: string
+    tinkerSpare: string
+
+    // Gossip
+    gossipAction: string
+    gossipActionDescription: string
+    gossipStatementPrompt: string
+    gossipStatementTrue: string
+    gossipStatementFalse: string
+
     // Game Over
     goodWins: string
     evilWins: string

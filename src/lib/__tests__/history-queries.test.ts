@@ -1,7 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import {
   wasAnyoneExecutedToday,
-  didAnyoneDieToday,
   getExecutedPlayerToday,
   wasPlayerExecuted,
 } from '../game'

@@ -28,6 +28,12 @@ import GrandmotherBond from './definition/grandmother-bond'
 import CourtierUsed from './definition/courtier-used'
 import ProfessorUsed from './definition/professor-used'
 import AssassinUsed from './definition/assassin-used'
+import GossipAbility from './definition/gossip-ability'
+import GossipKillPending from './definition/gossip-kill-pending'
+import GoonVulnerability from './definition/goon-vulnerability'
+import MinstrelAura from './definition/minstrel-aura'
+import MastermindControl from './definition/mastermind-control'
+import MastermindActive from './definition/mastermind-active'
 
 export const EFFECTS: Record<EffectId, EffectDefinition> = ({
   dead: Dead,
@@ -57,6 +63,12 @@ export const EFFECTS: Record<EffectId, EffectDefinition> = ({
   courtier_used: CourtierUsed,
   professor_used: ProfessorUsed,
   assassin_used: AssassinUsed,
+  gossip_ability: GossipAbility,
+  gossip_kill_pending: GossipKillPending,
+  goon_vulnerability: GoonVulnerability,
+  minstrel_aura: MinstrelAura,
+  mastermind_control: MastermindControl,
+  mastermind_active: MastermindActive,
 }) as Record<EffectId, EffectDefinition>
 
 export function getEffect(effectId: string): EffectDefinition | undefined {

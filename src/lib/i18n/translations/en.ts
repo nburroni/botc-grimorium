@@ -132,6 +132,26 @@ const en: Translations = {
     selectTarget: 'Select Target',
     confirmSlayerShot: 'Confirm Shot',
 
+    // Pacifist
+    pacifistSavePrompt: 'The Pacifist is in play. Save {player} from execution?',
+    pacifistSave: 'Save',
+    pacifistAllowExecution: 'Allow Execution',
+
+    // Tinker
+    tinkerKillAction: 'Kill the Tinker',
+    tinkerKillDescription: 'The Storyteller may kill {player} at any time. Confirm kill?',
+    tinkerNightKill: 'Tinker: Kill?',
+    tinkerNightKillDescription: 'Kill {player} tonight?',
+    tinkerKillConfirm: 'Kill',
+    tinkerSpare: 'Spare',
+
+    // Gossip
+    gossipAction: 'Gossip Statement',
+    gossipActionDescription: 'Was the Gossip\'s public statement true?',
+    gossipStatementPrompt: 'Did the Gossip make a true public statement today?',
+    gossipStatementTrue: 'Statement was TRUE',
+    gossipStatementFalse: 'Statement was FALSE',
+
     goodWins: 'Good Wins!',
     evilWins: 'Evil Wins!',
     townVanquishedDemon: 'The town has vanquished the Demon!',

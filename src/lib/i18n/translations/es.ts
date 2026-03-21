@@ -132,6 +132,26 @@ const es: Translations = {
     selectTarget: 'Seleccionar Objetivo',
     confirmSlayerShot: 'Confirmar Disparo',
 
+    // Pacifist
+    pacifistSavePrompt: 'El Pacifista está en juego. ¿Salvar a {player} de la ejecución?',
+    pacifistSave: 'Salvar',
+    pacifistAllowExecution: 'Permitir Ejecución',
+
+    // Tinker
+    tinkerKillAction: 'Matar al Hojalatero',
+    tinkerKillDescription: 'El Narrador puede matar a {player} en cualquier momento. ¿Confirmar?',
+    tinkerNightKill: 'Hojalatero: ¿Matar?',
+    tinkerNightKillDescription: '¿Matar a {player} esta noche?',
+    tinkerKillConfirm: 'Matar',
+    tinkerSpare: 'Perdonar',
+
+    // Gossip
+    gossipAction: 'Declaración del Chismoso',
+    gossipActionDescription: '¿Fue verdadera la declaración pública del Chismoso?',
+    gossipStatementPrompt: '¿Hizo el Chismoso una declaración pública verdadera hoy?',
+    gossipStatementTrue: 'La declaración fue VERDADERA',
+    gossipStatementFalse: 'La declaración fue FALSA',
+
     goodWins: '¡Gana el Bien!',
     evilWins: '¡Gana el Mal!',
     townVanquishedDemon: '¡El pueblo ha vencido al Demonio!',

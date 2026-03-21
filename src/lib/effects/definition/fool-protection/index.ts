@@ -1,5 +1,5 @@
 import { EffectDefinition } from '../../types'
-import { IntentHandler, KillIntent, ExecuteIntent } from '../../../pipeline/types'
+import { IntentHandler, KillIntent } from '../../../pipeline/types'
 import { registerEffectTranslations } from '../../../i18n'
 
 import en from './i18n/en'
@@ -55,8 +55,7 @@ const executeHandler: IntentHandler = {
   appliesTo: (intent, effectPlayer) => {
     return intent.type === 'execute' && intent.playerId === effectPlayer.id
   },
-  handle: (intent, effectPlayer) => {
-    const execute = intent as ExecuteIntent
+  handle: (_intent, effectPlayer) => {
     return {
       action: 'prevent',
       reason: 'fool_protection',

@@ -1,5 +1,5 @@
 import { DayActionProps } from '../../lib/pipeline/types'
-import { useI18n, interpolate, getEffectTranslations } from '../../lib/i18n'
+import { useI18n, interpolate } from '../../lib/i18n'
 import { Button, Icon, BackButton } from '../atoms'
 
 /**
@@ -12,7 +12,7 @@ export function TinkerKillAction({
   onComplete,
   onBack,
 }: DayActionProps) {
-  const { t, language } = useI18n()
+  const { t } = useI18n()
 
   const tinker = state.players.find((p) => p.id === playerId)
 
