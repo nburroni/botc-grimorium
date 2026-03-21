@@ -53,6 +53,7 @@ export type Translations = {
     step2Subtitle: string
     needAtLeastRoles: string
     needAtLeastImp: string
+    needAtLeastDemon: string
     nextAssignRoles: string
     suggested: string
 
@@ -361,6 +362,7 @@ export type Translations = {
   // Scripts
   scripts: {
     'trouble-brewing': string
+    'bad-moon-rising': string
     custom: string
     selectScript: string
     selectScriptSubtitle: string

@@ -50,6 +50,7 @@ const es: Translations = {
     step2Subtitle: 'Paso 2: Seleccionar roles en juego',
     needAtLeastRoles: 'Se necesitan al menos {count} roles',
     needAtLeastImp: 'Se necesita al menos 1 Imp',
+    needAtLeastDemon: 'Se necesita al menos 1 Demonio',
     nextAssignRoles: 'Siguiente: Asignar Roles',
     suggested: 'Sugerido',
 
@@ -360,6 +361,7 @@ const es: Translations = {
 
   scripts: {
     'trouble-brewing': 'Problemas en el Pueblo',
+    'bad-moon-rising': 'Mala Luna Naciente',
     custom: 'Partida Personalizada',
     selectScript: 'Elige un Guión',
     selectScriptSubtitle:

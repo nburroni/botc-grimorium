@@ -9,7 +9,7 @@ type Props = {
   onBack: () => void
 }
 
-const SCRIPT_ORDER: ScriptId[] = ['trouble-brewing', 'custom']
+const SCRIPT_ORDER: ScriptId[] = ['trouble-brewing', 'bad-moon-rising', 'custom']
 
 export function ScriptSelection({ players, onSelect, onBack }: Props) {
   const { t } = useI18n()

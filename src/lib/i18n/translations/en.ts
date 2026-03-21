@@ -50,6 +50,7 @@ const en: Translations = {
     step2Subtitle: 'Step 2: Select roles in play',
     needAtLeastRoles: 'Need at least {count} roles',
     needAtLeastImp: 'Need at least 1 Imp',
+    needAtLeastDemon: 'Need at least 1 Demon',
     nextAssignRoles: 'Next: Assign Roles',
     suggested: 'Suggested',
 
@@ -358,6 +359,7 @@ const en: Translations = {
 
   scripts: {
     'trouble-brewing': 'Trouble Brewing',
+    'bad-moon-rising': 'Bad Moon Rising',
     custom: 'Custom Game',
     selectScript: 'Choose a Script',
     selectScriptSubtitle:

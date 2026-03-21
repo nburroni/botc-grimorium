@@ -27,8 +27,20 @@ export function RolesLibrary({
 }: Props) {
   const { t, language } = useI18n()
 
-  // Get all roles from the Trouble Brewing script (currently the only one)
-  const scriptRoles = SCRIPTS['trouble-brewing'].roles
+  // Get all roles from all scripts (deduplicated)
+  const scriptRoles = useMemo(() => {
+    const seen = new Set<string>()
+    const roles: string[] = []
+    for (const script of Object.values(SCRIPTS)) {
+      for (const roleId of script.roles) {
+        if (!seen.has(roleId)) {
+          seen.add(roleId)
+          roles.push(roleId)
+        }
+      }
+    }
+    return roles
+  }, [])
 
   // Group roles by team
   const rolesByTeam = TEAM_ORDER.map((teamId) => {

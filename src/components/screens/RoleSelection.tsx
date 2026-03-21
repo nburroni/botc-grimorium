@@ -45,7 +45,7 @@ export function RoleSelection({ players, scriptId, onNext, onBack }: Props) {
 
   // ── State ──────────────────────────────────────────────────────────
   const [roleCounts, setRoleCounts] = useState<Record<string, number>>(() => {
-    return { imp: 1 }
+    return {}
   })
   const [mode, setMode] = useState<SelectionMode>(
     isCustomMode ? 'manual' : 'generate',
@@ -63,7 +63,14 @@ export function RoleSelection({ players, scriptId, onNext, onBack }: Props) {
   const toastTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   const totalRoles = Object.values(roleCounts).reduce((a, b) => a + b, 0)
-  const impCount = roleCounts['imp'] ?? 0
+  const demonCount = useMemo(() => {
+    let count = 0
+    for (const [roleId, n] of Object.entries(roleCounts)) {
+      const role = ROLES[roleId as keyof typeof ROLES]
+      if (role?.team === 'demon') count += n
+    }
+    return count
+  }, [roleCounts])
 
   // Auto-generate pools when entering generate mode
   useEffect(() => {
@@ -187,7 +194,7 @@ export function RoleSelection({ players, scriptId, onNext, onBack }: Props) {
     onNext(selectedRoles)
   }
 
-  const canProceed = totalRoles >= players.length && impCount >= 1
+  const canProceed = totalRoles >= players.length && demonCount >= 1
 
   // ── Render ─────────────────────────────────────────────────────────
 
@@ -253,7 +260,7 @@ export function RoleSelection({ players, scriptId, onNext, onBack }: Props) {
       )}
 
       {/* Warnings */}
-      {totalRoles > 0 && (totalRoles < players.length || impCount < 1) && (
+      {totalRoles > 0 && (totalRoles < players.length || demonCount < 1) && (
         <div className='px-4 py-2 bg-mystic-crimson/20 border-b border-red-500/30'>
           <div className='max-w-lg mx-auto space-y-1'>
             {totalRoles < players.length && (
@@ -264,10 +271,10 @@ export function RoleSelection({ players, scriptId, onNext, onBack }: Props) {
                 })}
               </div>
             )}
-            {impCount < 1 && (
+            {demonCount < 1 && (
               <div className='flex items-center gap-2 text-red-300 text-xs'>
                 <Icon name='alertTriangle' size='sm' />
-                {t.newGame.needAtLeastImp}
+                {t.newGame.needAtLeastDemon}
               </div>
             )}
           </div>
